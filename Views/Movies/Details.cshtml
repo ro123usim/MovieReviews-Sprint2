@@ -1,0 +1,18 @@
+﻿@model MovieReviews.Models.Movie
+
+<h1>Details</h1>
+<img src="@Model.PosterPath" width="200" />
+
+
+<div>
+    <h4>@Model.Title</h4>
+    <p>@Model.Synopsis</p>
+    <p><strong>Release Year:</strong> @Model.ReleaseYear</p>
+    <p><strong>Rating:</strong> @Model.Rating?.Name</p>
+    <p>
+        Total Reviews: @Model.Reviews.Count(r => r.IsPublished)
+    </p>
+</div>
+
+<a asp-action="Edit" asp-route-id="@Model.MovieId">Edit</a> |
+<a asp-action="Index">Back to List</a>

@@ -1,0 +1,64 @@
+﻿@model MovieReviews.Models.Movie
+
+@{
+    ViewData["Title"] = "Create";
+}
+
+<h1>Create Movie</h1>
+
+<hr />
+<div class="row">
+    <div class="col-md-6">
+
+        <form asp-action="Create" enctype="multipart/form-data">
+
+            <div class="mb-3">
+                <label asp-for="Title" class="form-label"></label>
+                <input asp-for="Title" class="form-control" />
+                <span asp-validation-for="Title" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Synopsis" class="form-label"></label>
+                <input asp-for="Synopsis" class="form-control" />
+                <span asp-validation-for="Synopsis" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="RuntimeHours" class="form-label"></label>
+                <input asp-for="RuntimeHours" class="form-control" />
+                <span asp-validation-for="RuntimeHours" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="RuntimeMinutes" class="form-label"></label>
+                <input asp-for="RuntimeMinutes" class="form-control" />
+                <span asp-validation-for="RuntimeMinutes" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="ReleaseYear" class="form-label"></label>
+                <input asp-for="ReleaseYear" class="form-control" />
+                <span asp-validation-for="ReleaseYear" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Rating</label>
+                <select asp-for="RatingId" class="form-control"
+                        asp-items="@(new SelectList(ViewData["Ratings"] as List<MovieReviews.Models.Rating>, "RatingId", "Name"))">
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Poster</label>
+                <input type="file" name="Poster" class="form-control" />
+            </div>
+
+            <button type="submit" class="btn btn-primary">Create Movie</button>
+
+        </form>
+
+    </div>
+</div>
+
+<a asp-action="Index">Back to List</a>
